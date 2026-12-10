@@ -1,0 +1,6 @@
+pydantic>=2.5
+numpy>=1.26
+sentence-transformers>=2.7   # dense embeddings (not needed for --mode bm25)
+pypdf>=4.0                   # only needed if you add PDF documents
+anthropic>=0.40            # LLM calls in src/generator.py
+pytest>=8.0
