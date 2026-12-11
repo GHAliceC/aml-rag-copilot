@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0135",
+  "amount": 101000,
+  "currency": "USD",
+  "timestamp": "2026-11-15T16:47:00Z",
+  "originator": {
+    "account_id": "ACCT-405101",
+    "name": "Fenstead Roasters Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-4051"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-KR-8757",
+    "name": "Ivyford Coffee Exporters Co., Ltd.",
+    "entity_type": "corporate",
+    "country": "KR",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Invoice INV-IVY-4792",
+  "alert_rule": "HV_CROSS_BORDER",
+  "related_transaction_ids": []
+}

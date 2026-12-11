@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0109",
+  "amount": 1860000,
+  "currency": "USD",
+  "timestamp": "2026-11-26T10:02:00Z",
+  "originator": {
+    "account_id": "ACCT-EXT-AE-6621",
+    "name": "Yorcrest Capital FZE",
+    "entity_type": "corporate",
+    "country": "AE",
+    "customer_id": null
+  },
+  "beneficiary": {
+    "account_id": "ACCT-401201",
+    "name": "Fenmoor Dental Lab LLC",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4012"
+  },
+  "channel": "SWIFT",
+  "narrative": "Project advance",
+  "alert_rule": "PROFILE_DEVIATION_INCOMING",
+  "related_transaction_ids": []
+}

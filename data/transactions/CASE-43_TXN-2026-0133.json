@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0133",
+  "amount": 2510000,
+  "currency": "USD",
+  "timestamp": "2026-10-19T14:00:00Z",
+  "originator": {
+    "account_id": "ACCT-404801",
+    "name": "Rencrest Print Works Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4048"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-MT-7258",
+    "name": "Elmford Advisory Ltd",
+    "entity_type": "corporate",
+    "country": "MT",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Management fees Q3",
+  "alert_rule": "RELATED_PARTY_PAYMENT",
+  "related_transaction_ids": []
+}

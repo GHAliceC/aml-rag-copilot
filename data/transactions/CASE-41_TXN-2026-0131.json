@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0131",
+  "amount": 170000,
+  "currency": "USD",
+  "timestamp": "2026-10-12T13:52:00Z",
+  "originator": {
+    "account_id": "ACCT-404501",
+    "name": "Dormont Electronics Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4045"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-MH-6983",
+    "name": "Quinfield Consulting Corp.",
+    "entity_type": "corporate",
+    "country": "MH",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Consultancy milestone payment",
+  "alert_rule": "HIGH_RISK_JURISDICTION",
+  "related_transaction_ids": []
+}

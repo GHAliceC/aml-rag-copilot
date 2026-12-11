@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0118",
+  "amount": 122000,
+  "currency": "USD",
+  "timestamp": "2026-10-21T10:42:00Z",
+  "originator": {
+    "account_id": "ACCT-402401",
+    "name": "Holmont Electronics Corp.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4024"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-SC-4547",
+    "name": "Torwick Cell Technologies Co., Ltd.",
+    "entity_type": "corporate",
+    "country": "SC",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Invoice INV-TOR-9243",
+  "alert_rule": "BENEFICIARY_ACCOUNT_CHANGE",
+  "related_transaction_ids": []
+}

@@ -1,0 +1,23 @@
+{
+  "transaction_id": "TXN-2026-0001",
+  "amount": 148000,
+  "currency": "EUR",
+  "timestamp": "2026-11-17T09:42:00Z",
+  "originator": {
+    "account_id": "ACCT-100101",
+    "name": "Brightwave Software Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-1001"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-DE-5521",
+    "name": "Vendor ABC Cloud Services GmbH",
+    "entity_type": "corporate",
+    "country": "DE",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Q4 2026 platform service fee INV-ABC-2026-Q4",
+  "alert_rule": "HV_CROSS_BORDER_EUR_100K"
+}

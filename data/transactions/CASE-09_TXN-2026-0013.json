@@ -1,0 +1,23 @@
+{
+  "transaction_id": "TXN-2026-0013",
+  "amount": 88000,
+  "currency": "USD",
+  "timestamp": "2026-11-19T14:25:00Z",
+  "originator": {
+    "account_id": "ACCT-300202",
+    "name": "Calder Marine Services Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-3002"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-SC-5547",
+    "name": "Oceanic Spares Ltd",
+    "entity_type": "corporate",
+    "country": "SC",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Vessel spare parts INV 3302",
+  "alert_rule": "BENEFICIARY_ACCOUNT_CHANGE"
+}

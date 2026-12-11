@@ -1,0 +1,23 @@
+{
+  "transaction_id": "TXN-2026-0014",
+  "amount": 250000,
+  "currency": "USD",
+  "timestamp": "2026-11-21T09:00:00Z",
+  "originator": {
+    "account_id": "ACCT-EXT-CH-7702",
+    "name": "Hartwell Philanthropic Fund",
+    "entity_type": "corporate",
+    "country": "CH",
+    "customer_id": null
+  },
+  "beneficiary": {
+    "account_id": "ACCT-300303",
+    "name": "Apex Education Foundation",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-3003"
+  },
+  "channel": "SWIFT",
+  "narrative": "Programme grant 2026",
+  "alert_rule": "LARGE_INTERNATIONAL_DONATION"
+}

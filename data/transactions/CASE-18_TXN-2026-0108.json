@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0108",
+  "amount": 400000,
+  "currency": "EUR",
+  "timestamp": "2026-10-21T09:49:00Z",
+  "originator": {
+    "account_id": "ACCT-EXT-NL-5308",
+    "name": "Jorstead Trade Finance BV",
+    "entity_type": "corporate",
+    "country": "NL",
+    "customer_id": null
+  },
+  "beneficiary": {
+    "account_id": "ACCT-401001",
+    "name": "Holfield Apparel LLC",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4010"
+  },
+  "channel": "SWIFT",
+  "narrative": "Drawdown under revolving credit facility, notice dated 2026-10-17",
+  "alert_rule": "LARGE_INCOMING_WIRE_CORPORATE",
+  "related_transaction_ids": []
+}

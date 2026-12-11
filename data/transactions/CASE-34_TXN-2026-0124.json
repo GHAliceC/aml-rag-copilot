@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0124",
+  "amount": 210000,
+  "currency": "EUR",
+  "timestamp": "2026-10-25T15:15:00Z",
+  "originator": {
+    "account_id": "ACCT-EXT-SE-8424",
+    "name": "Calmont Philanthropic Fund AB",
+    "entity_type": "corporate",
+    "country": "SE",
+    "customer_id": null
+  },
+  "beneficiary": {
+    "account_id": "ACCT-403201",
+    "name": "Marmoor Education Foundation LLC",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4032"
+  },
+  "channel": "SWIFT",
+  "narrative": "Programme grant 2026",
+  "alert_rule": "LARGE_INTERNATIONAL_DONATION",
+  "related_transaction_ids": []
+}

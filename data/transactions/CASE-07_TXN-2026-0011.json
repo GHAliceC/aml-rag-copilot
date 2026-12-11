@@ -1,0 +1,23 @@
+{
+  "transaction_id": "TXN-2026-0011",
+  "amount": 520000,
+  "currency": "EUR",
+  "timestamp": "2026-11-23T10:10:00Z",
+  "originator": {
+    "account_id": "ACCT-200404",
+    "name": "Delta Fabrication Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-2004"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-SE-6108",
+    "name": "Norlund Steel AB",
+    "entity_type": "corporate",
+    "country": "SE",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Steel coil supply Q4 INV NS-5527",
+  "alert_rule": "PAYMENT_EXCEEDS_EXPECTED_RANGE"
+}

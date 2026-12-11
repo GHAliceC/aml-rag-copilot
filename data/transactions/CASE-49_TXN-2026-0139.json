@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0139",
+  "amount": 164640,
+  "currency": "EUR",
+  "timestamp": "2026-11-16T15:12:00Z",
+  "originator": {
+    "account_id": "ACCT-405501",
+    "name": "Elmmoor Apparel Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-4055"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-IT-2898",
+    "name": "Torcrest Textile Mills S.r.l.",
+    "entity_type": "corporate",
+    "country": "IT",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "INV-TOR-5103 cotton fabric",
+  "alert_rule": "HV_CROSS_BORDER",
+  "related_transaction_ids": []
+}

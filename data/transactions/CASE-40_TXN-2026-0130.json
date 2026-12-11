@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0130",
+  "amount": 101000,
+  "currency": "GBP",
+  "timestamp": "2026-10-31T09:51:00Z",
+  "originator": {
+    "account_id": "ACCT-404301",
+    "name": "Luncrest Cleaning Products Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4043"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-GB-3679",
+    "name": "Oststead Chemical Industries Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Equipment purchase, instructed by attorney-in-fact Caleb Quintero",
+  "alert_rule": "AGENT_INSTRUCTED_PAYMENT",
+  "related_transaction_ids": []
+}

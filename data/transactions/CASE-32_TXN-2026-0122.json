@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0122",
+  "amount": 35000,
+  "currency": "EUR",
+  "timestamp": "2026-10-16T09:05:00Z",
+  "originator": {
+    "account_id": "ACCT-402901",
+    "name": "Ostmoor Roasters Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4029"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-IT-7177",
+    "name": "Torstead Coffee Exporters S.r.l.",
+    "entity_type": "corporate",
+    "country": "IT",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "INV-TOR-6602 managed IT services",
+  "alert_rule": "HV_CROSS_BORDER",
+  "related_transaction_ids": []
+}

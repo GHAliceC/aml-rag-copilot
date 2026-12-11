@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0132",
+  "amount": 158000,
+  "currency": "CAD",
+  "timestamp": "2026-11-05T10:34:00Z",
+  "originator": {
+    "account_id": "ACCT-404601",
+    "name": "Ivydale Climate Systems Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-4046"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-CA-4454",
+    "name": "Jorcrest Compressor Works Corp.",
+    "entity_type": "corporate",
+    "country": "CA",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Equipment purchase, instructed by attorney-in-fact Priya Fontaine",
+  "alert_rule": "AGENT_INSTRUCTED_PAYMENT",
+  "related_transaction_ids": []
+}

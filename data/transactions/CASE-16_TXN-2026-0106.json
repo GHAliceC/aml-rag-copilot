@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0106",
+  "amount": 43000,
+  "currency": "GBP",
+  "timestamp": "2026-10-21T10:18:00Z",
+  "originator": {
+    "account_id": "ACCT-400701",
+    "name": "Holford Solar Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4007"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-GB-8655",
+    "name": "Elmstead Photovoltaics Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "INV-ELM-5229 marketing and design services",
+  "alert_rule": "PAYMENT_ABOVE_AVG_30D",
+  "related_transaction_ids": []
+}

@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0137",
+  "amount": 342000,
+  "currency": "GBP",
+  "timestamp": "2026-10-23T11:13:00Z",
+  "originator": {
+    "account_id": "ACCT-405301",
+    "name": "Marwick Solar Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-4053"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-GB-2983",
+    "name": "Kelcrest Photovoltaics Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Payment INV-KEL-9432",
+  "alert_rule": "PAYMENT_EXCEEDS_EXPECTED_RANGE",
+  "related_transaction_ids": []
+}

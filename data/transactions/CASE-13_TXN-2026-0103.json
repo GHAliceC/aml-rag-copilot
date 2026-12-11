@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0103",
+  "amount": 5100000,
+  "currency": "USD",
+  "timestamp": "2026-11-16T12:38:00Z",
+  "originator": {
+    "account_id": "ACCT-400301",
+    "name": "Wenhaven Furniture Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-4003"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-AE-7502",
+    "name": "Zancrest Advisory FZE",
+    "entity_type": "corporate",
+    "country": "AE",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Management fees Q3",
+  "alert_rule": "RELATED_PARTY_PAYMENT",
+  "related_transaction_ids": []
+}

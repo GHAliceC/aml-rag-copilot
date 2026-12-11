@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0126",
+  "amount": 840000,
+  "currency": "USD",
+  "timestamp": "2026-11-23T17:45:00Z",
+  "originator": {
+    "account_id": "ACCT-EXT-HK-9828",
+    "name": "Fenfield Holdings Limited",
+    "entity_type": "corporate",
+    "country": "HK",
+    "customer_id": null
+  },
+  "beneficiary": {
+    "account_id": "ACCT-403601",
+    "name": "Renbrook Hair Studio LLC",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4036"
+  },
+  "channel": "SWIFT",
+  "narrative": "Project advance",
+  "alert_rule": "PROFILE_DEVIATION_INCOMING",
+  "related_transaction_ids": []
+}

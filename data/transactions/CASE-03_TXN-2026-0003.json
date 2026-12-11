@@ -1,0 +1,23 @@
+{
+  "transaction_id": "TXN-2026-0003",
+  "amount": 480000,
+  "currency": "USD",
+  "timestamp": "2026-11-09T15:20:00Z",
+  "originator": {
+    "account_id": "ACCT-EXT-US-3090",
+    "name": "Lakeshore Title & Escrow LLC",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": null
+  },
+  "beneficiary": {
+    "account_id": "ACCT-100303",
+    "name": "Elena Marsh",
+    "entity_type": "individual",
+    "country": "US",
+    "customer_id": "CUST-1003"
+  },
+  "channel": "wire",
+  "narrative": "Escrow disbursement 214 Alder Court sale",
+  "alert_rule": "LARGE_INCOMING_WIRE_INDIVIDUAL"
+}

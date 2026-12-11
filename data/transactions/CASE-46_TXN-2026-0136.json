@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0136",
+  "amount": 670000,
+  "currency": "USD",
+  "timestamp": "2026-11-27T07:06:00Z",
+  "originator": {
+    "account_id": "ACCT-405201",
+    "name": "Norbrook Cleaning Products Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-4052"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-MT-7331",
+    "name": "Lunhaven General Trading Ltd",
+    "entity_type": "corporate",
+    "country": "MT",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Prepayment for goods",
+  "alert_rule": "NEW_COUNTERPARTY_HIGH_VALUE",
+  "related_transaction_ids": []
+}

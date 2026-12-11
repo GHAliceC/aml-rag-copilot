@@ -1,0 +1,23 @@
+{
+  "transaction_id": "TXN-2026-0012",
+  "amount": 96000,
+  "currency": "EUR",
+  "timestamp": "2026-11-16T13:40:00Z",
+  "originator": {
+    "account_id": "ACCT-300101",
+    "name": "Meridian Agritech Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-3001"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-NL-2276",
+    "name": "Valleyfield Seeds BV",
+    "entity_type": "corporate",
+    "country": "NL",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Seed supply 2026/27 season",
+  "alert_rule": "HV_CROSS_BORDER_EUR_50K"
+}

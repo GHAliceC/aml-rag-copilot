@@ -1,0 +1,29 @@
+{
+  "transaction_id": "TXN-2026-0008",
+  "amount": 9300,
+  "currency": "USD",
+  "timestamp": "2026-11-20T16:05:00Z",
+  "originator": {
+    "account_id": "ACCT-200101",
+    "name": "Redfern Auto Parts LLC",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-2001"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-200101",
+    "name": "Redfern Auto Parts LLC",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-2001"
+  },
+  "channel": "cash_deposit",
+  "narrative": "Cash deposit, Branch 14",
+  "alert_rule": "STRUCTURING_MULTI_DEPOSIT_3D",
+  "related_transaction_ids": [
+    "TXN-2026-0004",
+    "TXN-2026-0005",
+    "TXN-2026-0006",
+    "TXN-2026-0007"
+  ]
+}

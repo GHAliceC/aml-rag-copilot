@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0114",
+  "amount": 52000,
+  "currency": "EUR",
+  "timestamp": "2026-11-15T11:28:00Z",
+  "originator": {
+    "account_id": "ACCT-401901",
+    "name": "Norfield Organics Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-4019"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-IT-2998",
+    "name": "Lunfield Grain Growers S.r.l.",
+    "entity_type": "corporate",
+    "country": "IT",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "organic rolled oats supply 2026/2027",
+  "alert_rule": "HV_CROSS_BORDER",
+  "related_transaction_ids": []
+}

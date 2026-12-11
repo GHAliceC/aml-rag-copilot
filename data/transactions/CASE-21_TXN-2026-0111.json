@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0111",
+  "amount": 123025,
+  "currency": "USD",
+  "timestamp": "2026-10-29T08:51:00Z",
+  "originator": {
+    "account_id": "ACCT-401501",
+    "name": "Ulmmont Organics Corp.",
+    "entity_type": "corporate",
+    "country": "CA",
+    "customer_id": "CUST-4015"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-JP-6384",
+    "name": "Brenford Grain Growers K.K.",
+    "entity_type": "corporate",
+    "country": "JP",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "INV-BRE-9547 organic rolled oats",
+  "alert_rule": "NEW_BENEFICIARY_90D",
+  "related_transaction_ids": []
+}

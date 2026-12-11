@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0113",
+  "amount": 546500,
+  "currency": "USD",
+  "timestamp": "2026-11-19T09:07:00Z",
+  "originator": {
+    "account_id": "ACCT-EXT-US-8657",
+    "name": "Tordale Legal Services Corp.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": null
+  },
+  "beneficiary": {
+    "account_id": "ACCT-401801",
+    "name": "Aiden Crowley",
+    "entity_type": "individual",
+    "country": "US",
+    "customer_id": "CUST-4018"
+  },
+  "channel": "wire",
+  "narrative": "Estate of Quentin Crowley distribution",
+  "alert_rule": "LARGE_INCOMING_WIRE_INDIVIDUAL",
+  "related_transaction_ids": []
+}

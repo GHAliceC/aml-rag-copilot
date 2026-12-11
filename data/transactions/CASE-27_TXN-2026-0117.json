@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0117",
+  "amount": 98000,
+  "currency": "EUR",
+  "timestamp": "2026-11-29T16:16:00Z",
+  "originator": {
+    "account_id": "ACCT-402301",
+    "name": "Yordale Organics Corp.",
+    "entity_type": "corporate",
+    "country": "CA",
+    "customer_id": "CUST-4023"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-SC-6660",
+    "name": "Pelstead Grain Growers S.r.l.",
+    "entity_type": "corporate",
+    "country": "SC",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Invoice INV-PEL-9470",
+  "alert_rule": "BENEFICIARY_ACCOUNT_CHANGE",
+  "related_transaction_ids": []
+}

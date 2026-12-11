@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0102",
+  "amount": 262295,
+  "currency": "USD",
+  "timestamp": "2026-10-22T14:18:00Z",
+  "originator": {
+    "account_id": "ACCT-400201",
+    "name": "Lunford Furniture Corp.",
+    "entity_type": "corporate",
+    "country": "CA",
+    "customer_id": "CUST-4002"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-AU-1298",
+    "name": "Brenwick Timber Group Pty Ltd",
+    "entity_type": "corporate",
+    "country": "AU",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "INV-BRE-2769 kiln-dried oak timber",
+  "alert_rule": "PAYMENT_ABOVE_AVG_30D",
+  "related_transaction_ids": []
+}

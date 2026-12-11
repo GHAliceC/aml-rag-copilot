@@ -1,0 +1,26 @@
+{
+  "transaction_id": "TXN-2026-0125",
+  "amount": 483743,
+  "currency": "USD",
+  "timestamp": "2026-10-22T14:26:00Z",
+  "originator": {
+    "account_id": "ACCT-403401",
+    "name": "Brenfield Trading Corp.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4034"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-MT-7349",
+    "name": "Zanhaven Resources Ltd",
+    "entity_type": "corporate",
+    "country": "MT",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Payment for services",
+  "alert_rule": "RAPID_MOVEMENT_IN_OUT",
+  "related_transaction_ids": [
+    "TXN-2026-0306"
+  ]
+}

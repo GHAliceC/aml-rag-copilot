@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0134",
+  "amount": 1750000,
+  "currency": "GBP",
+  "timestamp": "2026-11-01T13:51:00Z",
+  "originator": {
+    "account_id": "ACCT-404901",
+    "name": "Tormont Furniture LLC",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4049"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-GB-3942",
+    "name": "Renhaven Holdings Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Final dividend FY2025 per board resolution dated 2026-10-20",
+  "alert_rule": "OUTGOING_TO_RELATED_PARTY",
+  "related_transaction_ids": []
+}

@@ -1,0 +1,28 @@
+{
+  "transaction_id": "TXN-2026-0107",
+  "amount": 9300,
+  "currency": "USD",
+  "timestamp": "2026-11-17T16:42:00Z",
+  "originator": {
+    "account_id": "ACCT-400801",
+    "name": "Pelbrook Auto Parts Corp.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4008"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-400801",
+    "name": "Pelbrook Auto Parts Corp.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4008"
+  },
+  "channel": "cash_deposit",
+  "narrative": "Cash deposit, Branch 07",
+  "alert_rule": "STRUCTURING_MULTI_DEPOSIT_3D",
+  "related_transaction_ids": [
+    "TXN-2026-0301",
+    "TXN-2026-0302",
+    "TXN-2026-0303"
+  ]
+}

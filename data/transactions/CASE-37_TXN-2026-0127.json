@@ -1,0 +1,28 @@
+{
+  "transaction_id": "TXN-2026-0127",
+  "amount": 9200,
+  "currency": "USD",
+  "timestamp": "2026-10-26T07:18:00Z",
+  "originator": {
+    "account_id": "ACCT-403801",
+    "name": "Osthaven Roasters Corp.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4038"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-403801",
+    "name": "Osthaven Roasters Corp.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4038"
+  },
+  "channel": "cash_deposit",
+  "narrative": "Cash deposit, Branch 31",
+  "alert_rule": "STRUCTURING_MULTI_DEPOSIT_3D",
+  "related_transaction_ids": [
+    "TXN-2026-0308",
+    "TXN-2026-0309",
+    "TXN-2026-0310"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0129",
+  "amount": 1150000,
+  "currency": "USD",
+  "timestamp": "2026-10-16T15:23:00Z",
+  "originator": {
+    "account_id": "ACCT-404201",
+    "name": "Wenmont Furniture Corp.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4042"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-KR-6979",
+    "name": "Torfield Timber Group Co., Ltd.",
+    "entity_type": "corporate",
+    "country": "KR",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Settlement of outstanding balance",
+  "alert_rule": "PAYMENT_EXCEEDS_EXPECTED_RANGE",
+  "related_transaction_ids": []
+}

@@ -1,0 +1,26 @@
+{
+  "transaction_id": "TXN-2026-0123",
+  "amount": 470563,
+  "currency": "USD",
+  "timestamp": "2026-11-21T16:01:00Z",
+  "originator": {
+    "account_id": "ACCT-403001",
+    "name": "Ulmhaven Trading Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-4030"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-AE-5146",
+    "name": "Velbrook Resources FZCO",
+    "entity_type": "corporate",
+    "country": "AE",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Payment for services",
+  "alert_rule": "RAPID_MOVEMENT_IN_OUT",
+  "related_transaction_ids": [
+    "TXN-2026-0304"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0110",
+  "amount": 224000,
+  "currency": "GBP",
+  "timestamp": "2026-10-18T12:20:00Z",
+  "originator": {
+    "account_id": "ACCT-401401",
+    "name": "Zanmont Auto Parts Corp.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4014"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-GB-2319",
+    "name": "Jormoor Brake Systems Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Invoice INV-JOR-1000",
+  "alert_rule": "HV_CROSS_BORDER",
+  "related_transaction_ids": []
+}

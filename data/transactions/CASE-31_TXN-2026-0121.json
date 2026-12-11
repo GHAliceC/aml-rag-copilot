@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0121",
+  "amount": 350000,
+  "currency": "USD",
+  "timestamp": "2026-11-24T08:31:00Z",
+  "originator": {
+    "account_id": "ACCT-402701",
+    "name": "Ivyhaven Climate Systems Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4027"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-CY-8713",
+    "name": "Salcrest Advisory Ltd",
+    "entity_type": "corporate",
+    "country": "CY",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Shareholder services fee",
+  "alert_rule": "NEW_COUNTERPARTY_HIGH_VALUE",
+  "related_transaction_ids": []
+}

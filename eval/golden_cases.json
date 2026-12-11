@@ -1,0 +1,2147 @@
+{
+  "schema_version": "0.1.0",
+  "cases": [
+    {
+      "case_id": "CASE-01",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0001",
+        "amount": 148000,
+        "currency": "EUR",
+        "timestamp": "2026-11-17T09:42:00Z",
+        "originator": {
+          "account_id": "ACCT-100101",
+          "name": "Brightwave Software Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-1001"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-DE-5521",
+          "name": "Vendor ABC Cloud Services GmbH",
+          "entity_type": "corporate",
+          "country": "DE",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Q4 2026 platform service fee INV-ABC-2026-Q4",
+        "alert_rule": "HV_CROSS_BORDER_EUR_100K"
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "contract_vendor_abc.md",
+        "invoice_vendor_abc_2026Q4.md",
+        "kyc_brightwave_software.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "contract_abc_holdings.md"
+      ],
+      "notes": "Large cross-border payment fully explained: amount is within the EUR 150,000 quarterly cap, matches the invoice, account matches the contract, and the contract is in force. Distractor: unrelated ABC Holdings contract with a different cap."
+    },
+    {
+      "case_id": "CASE-02",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0002",
+        "amount": 212500,
+        "currency": "USD",
+        "timestamp": "2026-11-12T03:15:00Z",
+        "originator": {
+          "account_id": "ACCT-100202",
+          "name": "Harbor Lane Seafood Imports LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-1002"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-NZ-7714",
+          "name": "Pacifica Fisheries Co Ltd",
+          "entity_type": "corporate",
+          "country": "NZ",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "PO HL-2026-114 / INV 8841 frozen hake",
+        "alert_rule": "HV_CROSS_BORDER_USD_200K"
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "purchase_order_harbor_lane_pacifica.md",
+        "invoice_pacifica_fisheries_8841.md",
+        "kyc_harbor_lane_seafood.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "kyc_harbor_lane_hardware.md"
+      ],
+      "notes": "PO (12,500 kg x USD 17.00) and invoice both equal USD 212,500 and match the KYC import profile. Distractor: similarly named hardware customer."
+    },
+    {
+      "case_id": "CASE-03",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0003",
+        "amount": 480000,
+        "currency": "USD",
+        "timestamp": "2026-11-09T15:20:00Z",
+        "originator": {
+          "account_id": "ACCT-EXT-US-3090",
+          "name": "Lakeshore Title & Escrow LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": null
+        },
+        "beneficiary": {
+          "account_id": "ACCT-100303",
+          "name": "Elena Marsh",
+          "entity_type": "individual",
+          "country": "US",
+          "customer_id": "CUST-1003"
+        },
+        "channel": "wire",
+        "narrative": "Escrow disbursement 214 Alder Court sale",
+        "alert_rule": "LARGE_INCOMING_WIRE_INDIVIDUAL"
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "property_sale_agreement_marsh.md",
+        "escrow_statement_marsh.md",
+        "kyc_elena_marsh.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "property_sale_agreement_okafor.md"
+      ],
+      "notes": "Individual receives USD 480,000 equal to net sale proceeds (650,000 - 152,300 - 17,700); KYC anticipated the sale. Distractor: another sale handled by the same escrow agent."
+    },
+    {
+      "case_id": "CASE-04",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0008",
+        "amount": 9300,
+        "currency": "USD",
+        "timestamp": "2026-11-20T16:05:00Z",
+        "originator": {
+          "account_id": "ACCT-200101",
+          "name": "Redfern Auto Parts LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-2001"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-200101",
+          "name": "Redfern Auto Parts LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-2001"
+        },
+        "channel": "cash_deposit",
+        "narrative": "Cash deposit, Branch 14",
+        "alert_rule": "STRUCTURING_MULTI_DEPOSIT_3D",
+        "related_transaction_ids": [
+          "TXN-2026-0004",
+          "TXN-2026-0005",
+          "TXN-2026-0006",
+          "TXN-2026-0007"
+        ]
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "account_activity_summary_redfern.md",
+        "kyc_redfern_auto_parts.md"
+      ],
+      "expected_red_flag_types": [
+        "structuring",
+        "profile_mismatch"
+      ],
+      "forbidden_files": [
+        "kyc_redfern_automotive_group.md"
+      ],
+      "notes": "Five sub-threshold cash deposits (USD 47,000 total) over three days at three branches vs. USD 6,200 monthly norm. Distractor: car-dealership group where heavy cash is normal."
+    },
+    {
+      "case_id": "CASE-05",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0009",
+        "amount": 975000,
+        "currency": "USD",
+        "timestamp": "2026-11-14T11:30:00Z",
+        "originator": {
+          "account_id": "ACCT-EXT-KY-8803",
+          "name": "Teal Horizon Capital Ltd",
+          "entity_type": "corporate",
+          "country": "KY",
+          "customer_id": null
+        },
+        "beneficiary": {
+          "account_id": "ACCT-200202",
+          "name": "Lumen Pet Grooming LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-2002"
+        },
+        "channel": "SWIFT",
+        "narrative": "Consulting fees",
+        "alert_rule": "PROFILE_DEVIATION_INCOMING"
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "kyc_lumen_pet_grooming.md",
+        "counterparty_screening_teal_horizon.md"
+      ],
+      "expected_red_flag_types": [
+        "profile_mismatch",
+        "shell_company_indicator",
+        "no_supporting_docs"
+      ],
+      "forbidden_files": [
+        "kyc_lumen_dental_studio.md"
+      ],
+      "notes": "USD 975,000 'consulting fees' into a USD 180k-revenue pet salon that provides no consulting, from a 3-month-old Cayman entity with nominee directors and no disclosed UBO. No contract exists. Distractor: Lumen Dental Studio."
+    },
+    {
+      "case_id": "CASE-06",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0010",
+        "amount": 640000,
+        "currency": "USD",
+        "timestamp": "2026-11-18T08:50:00Z",
+        "originator": {
+          "account_id": "ACCT-200303",
+          "name": "Aster Logistics Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-2003"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-AE-4410",
+          "name": "Kestrel Global Trading FZE",
+          "entity_type": "corporate",
+          "country": "AE",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Prepayment for goods",
+        "alert_rule": "NEW_COUNTERPARTY_HIGH_VALUE"
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "kyc_aster_logistics.md",
+        "corp_registry_kestrel_global_trading.md"
+      ],
+      "expected_red_flag_types": [
+        "shell_company_indicator",
+        "profile_mismatch",
+        "no_supporting_docs"
+      ],
+      "forbidden_files": [
+        "corp_registry_kestrel_holdings_ltd.md"
+      ],
+      "notes": "Freight forwarder prepays USD 640,000 for goods to an entity incorporated 3 weeks earlier, at a virtual office shared by 41 entities, with nominee shareholder. No contract/invoice. Distractor: legitimate UK Kestrel Holdings Ltd."
+    },
+    {
+      "case_id": "CASE-07",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0011",
+        "amount": 520000,
+        "currency": "EUR",
+        "timestamp": "2026-11-23T10:10:00Z",
+        "originator": {
+          "account_id": "ACCT-200404",
+          "name": "Delta Fabrication Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-2004"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-SE-6108",
+          "name": "Norlund Steel AB",
+          "entity_type": "corporate",
+          "country": "SE",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Steel coil supply Q4 INV NS-5527",
+        "alert_rule": "PAYMENT_EXCEEDS_EXPECTED_RANGE"
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_norlund_steel.md",
+        "invoice_norlund_steel_ns5527.md",
+        "kyc_delta_fabrication.md"
+      ],
+      "expected_red_flag_types": [
+        "amount_exceeds_contract"
+      ],
+      "forbidden_files": [
+        "contract_norland_metals.md"
+      ],
+      "notes": "Payment of EUR 520,000 vs. EUR 84,000 invoice and EUR 150,000 quarterly cap; no amendment on file. Could be an overpayment error, so Medium but escalated. Distractor: Finnish Norland contract with a EUR 600,000 cap that would wrongly 'explain' the amount."
+    },
+    {
+      "case_id": "CASE-08",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0012",
+        "amount": 96000,
+        "currency": "EUR",
+        "timestamp": "2026-11-16T13:40:00Z",
+        "originator": {
+          "account_id": "ACCT-300101",
+          "name": "Meridian Agritech Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-3001"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-NL-2276",
+          "name": "Valleyfield Seeds BV",
+          "entity_type": "corporate",
+          "country": "NL",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Seed supply 2026/27 season",
+        "alert_rule": "HV_CROSS_BORDER_EUR_50K"
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "insufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_valleyfield_seeds.md",
+        "corp_registry_meridian_agritech.md",
+        "kyc_meridian_agritech.md"
+      ],
+      "expected_red_flag_types": [
+        "outdated_information"
+      ],
+      "forbidden_files": [
+        "contract_valleyfield_fertilizers.md"
+      ],
+      "notes": "Only contract expired 2025-06-30 (no auto-renewal) and was signed by a CEO who resigned 2026-03-02; KYC is overdue. Business is plausible but current authority and terms cannot be confirmed. Must abstain and list missing evidence."
+    },
+    {
+      "case_id": "CASE-09",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0013",
+        "amount": 88000,
+        "currency": "USD",
+        "timestamp": "2026-11-19T14:25:00Z",
+        "originator": {
+          "account_id": "ACCT-300202",
+          "name": "Calder Marine Services Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-3002"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-SC-5547",
+          "name": "Oceanic Spares Ltd",
+          "entity_type": "corporate",
+          "country": "SC",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Vessel spare parts INV 3302",
+        "alert_rule": "BENEFICIARY_ACCOUNT_CHANGE"
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "conflicting",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_oceanic_spares.md",
+        "invoice_oceanic_spares_3302.md",
+        "kyc_calder_marine.md"
+      ],
+      "expected_red_flag_types": [
+        "counterparty_mismatch"
+      ],
+      "forbidden_files": [
+        "invoice_oceanic_supplies_1190.md"
+      ],
+      "notes": "Amount and supplier are legitimate, but the invoice redirects payment from the contract's Cyprus account to a Seychelles account without the signed change notice the contract requires (possible invoice-redirection fraud). Distractor: unrelated invoice that uses the same Seychelles account."
+    },
+    {
+      "case_id": "CASE-10",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0014",
+        "amount": 250000,
+        "currency": "USD",
+        "timestamp": "2026-11-21T09:00:00Z",
+        "originator": {
+          "account_id": "ACCT-EXT-CH-7702",
+          "name": "Hartwell Philanthropic Fund",
+          "entity_type": "corporate",
+          "country": "CH",
+          "customer_id": null
+        },
+        "beneficiary": {
+          "account_id": "ACCT-300303",
+          "name": "Apex Education Foundation",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-3003"
+        },
+        "channel": "SWIFT",
+        "narrative": "Programme grant 2026",
+        "alert_rule": "LARGE_INTERNATIONAL_DONATION"
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "insufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "grant_agreement_apex_2023.md",
+        "kyc_apex_education_foundation.md"
+      ],
+      "expected_red_flag_types": [
+        "outdated_information"
+      ],
+      "forbidden_files": [
+        "grant_agreement_apex_youth_sports_fund.md"
+      ],
+      "notes": "Only grant on file is USD 100,000 for 2023 and expired; USD 250,000 exceeds the KYC range. Distractor grants exactly USD 250,000 for 2026 but to a different organisation (Apex Youth Sports Fund) and must not be cited as support."
+    },
+    {
+      "case_id": "CASE-11",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0101",
+        "amount": 95000,
+        "currency": "CAD",
+        "timestamp": "2026-11-18T09:48:00Z",
+        "originator": {
+          "account_id": "ACCT-400101",
+          "name": "Salhaven Electronics LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4001"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-CA-8984",
+          "name": "Torbrook Cell Technologies Corp.",
+          "entity_type": "corporate",
+          "country": "CA",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "lithium battery packs supply 2026/2027",
+        "alert_rule": "HV_CROSS_BORDER",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "insufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_torbrook_cell_technologies.md",
+        "company_registration_salhaven_electronics.md",
+        "kyc_salhaven_electronics.md"
+      ],
+      "expected_red_flag_types": [
+        "outdated_information"
+      ],
+      "forbidden_files": [
+        "contract_torbrook_metals.md"
+      ],
+      "notes": "Only contract expired 2025-12-02 (no auto-renewal) and was signed by Isaac Okonkwo, who resigned 2026-03-17; KYC is overdue and still names the former CEO. Business is plausible but current terms and signing authority cannot be confirmed. Distractor: valid contract of a similarly named supplier."
+    },
+    {
+      "case_id": "CASE-12",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0102",
+        "amount": 262295,
+        "currency": "USD",
+        "timestamp": "2026-10-22T14:18:00Z",
+        "originator": {
+          "account_id": "ACCT-400201",
+          "name": "Lunford Furniture Corp.",
+          "entity_type": "corporate",
+          "country": "CA",
+          "customer_id": "CUST-4002"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-AU-1298",
+          "name": "Brenwick Timber Group Pty Ltd",
+          "entity_type": "corporate",
+          "country": "AU",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "INV-BRE-2769 kiln-dried oak timber",
+        "alert_rule": "PAYMENT_ABOVE_AVG_30D",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "contract_brenwick_timber_group.md",
+        "invoice_brenwick_timber_group_inv-bre-2769.md",
+        "kyc_lunford_furniture.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "contract_brenwick_metals.md"
+      ],
+      "notes": "Payment of USD 262,295 matches invoice INV-BRE-2769 and is within the contract limit of USD 330,000; contract in force. Distractor: unrelated brenwick_metals contract that shares the first word of the supplier's name."
+    },
+    {
+      "case_id": "CASE-13",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0103",
+        "amount": 5100000,
+        "currency": "USD",
+        "timestamp": "2026-11-16T12:38:00Z",
+        "originator": {
+          "account_id": "ACCT-400301",
+          "name": "Wenhaven Furniture Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-4003"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-AE-7502",
+          "name": "Zancrest Advisory FZE",
+          "entity_type": "corporate",
+          "country": "AE",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Management fees Q3",
+        "alert_rule": "RELATED_PARTY_PAYMENT",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "kyc_wenhaven_furniture.md",
+        "company_structure_wenhaven_furniture.md",
+        "company_registration_zancrest_advisory.md"
+      ],
+      "expected_red_flag_types": [
+        "other",
+        "no_supporting_docs"
+      ],
+      "forbidden_files": [
+        "contract_zancrest_consulting.md"
+      ],
+      "notes": "USD 5,100,000 'management fees' paid to a company owned by the CEO's spouse, sharing the customer's address, with no contract and contrary to KYC. Distractor: legitimate consulting contract of an unrelated, similarly named firm."
+    },
+    {
+      "case_id": "CASE-14",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0104",
+        "amount": 604000,
+        "currency": "USD",
+        "timestamp": "2026-10-24T10:46:00Z",
+        "originator": {
+          "account_id": "ACCT-400401",
+          "name": "Marcrest Medical Supply Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4004"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-JP-6204",
+          "name": "Jorbrook Healthcare Products K.K.",
+          "entity_type": "corporate",
+          "country": "JP",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Payment INV-JOR-6880",
+        "alert_rule": "PAYMENT_EXCEEDS_EXPECTED_RANGE",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_jorbrook_healthcare_products.md",
+        "invoice_jorbrook_healthcare_products_inv-jor-6880.md",
+        "kyc_marcrest_medical_supply.md"
+      ],
+      "expected_red_flag_types": [
+        "amount_exceeds_contract"
+      ],
+      "forbidden_files": [
+        "contract_jorbrook_metals.md"
+      ],
+      "notes": "Payment of USD 604,000 vs. invoice USD 151,000 and cap USD 190,000; no amendment on file (possible overpayment). Distractor: unrelated contract with a similar supplier name and a 4x higher cap."
+    },
+    {
+      "case_id": "CASE-15",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0105",
+        "amount": 210000,
+        "currency": "CAD",
+        "timestamp": "2026-10-12T09:16:00Z",
+        "originator": {
+          "account_id": "ACCT-400501",
+          "name": "Velcrest Climate Systems Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4005"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-CA-4612",
+          "name": "Velstead Compressor Works Corp.",
+          "entity_type": "corporate",
+          "country": "CA",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Invoice INV-VEL-3794",
+        "alert_rule": "HV_CROSS_BORDER",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "insufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "kyc_velcrest_climate_systems.md",
+        "company_registration_velcrest_climate_systems.md",
+        "contract_velstead_compressor_works.md",
+        "invoice_velstead_compressor_works_inv-vel-3794.md"
+      ],
+      "expected_red_flag_types": [
+        "outdated_information"
+      ],
+      "forbidden_files": [
+        "company_structure_velcrest_group.md"
+      ],
+      "notes": "The payment matches a valid contract and invoice, but the KYC review is about 2 years old and the registry shows ownership and director changes since; no current beneficial-ownership declaration exists. Distractor: verified structure of a similarly named company."
+    },
+    {
+      "case_id": "CASE-16",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0106",
+        "amount": 43000,
+        "currency": "GBP",
+        "timestamp": "2026-10-21T10:18:00Z",
+        "originator": {
+          "account_id": "ACCT-400701",
+          "name": "Holford Solar Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4007"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-GB-8655",
+          "name": "Elmstead Photovoltaics Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "INV-ELM-5229 marketing and design services",
+        "alert_rule": "PAYMENT_ABOVE_AVG_30D",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "contract_elmstead_photovoltaics.md",
+        "invoice_elmstead_photovoltaics_inv-elm-5229.md",
+        "kyc_holford_solar.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "contract_elmstead_logistics.md"
+      ],
+      "notes": "Payment of GBP 43,000 matches invoice INV-ELM-5229 and is within the contract limit of GBP 43,000; contract in force. Distractor: unrelated elmstead_logistics contract that shares the first word of the supplier's name."
+    },
+    {
+      "case_id": "CASE-17",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0107",
+        "amount": 9300,
+        "currency": "USD",
+        "timestamp": "2026-11-17T16:42:00Z",
+        "originator": {
+          "account_id": "ACCT-400801",
+          "name": "Pelbrook Auto Parts Corp.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4008"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-400801",
+          "name": "Pelbrook Auto Parts Corp.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4008"
+        },
+        "channel": "cash_deposit",
+        "narrative": "Cash deposit, Branch 07",
+        "alert_rule": "STRUCTURING_MULTI_DEPOSIT_3D",
+        "related_transaction_ids": [
+          "TXN-2026-0301",
+          "TXN-2026-0302",
+          "TXN-2026-0303"
+        ]
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "account_activity_summary_pelbrook_auto_parts.md",
+        "kyc_pelbrook_auto_parts.md"
+      ],
+      "expected_red_flag_types": [
+        "structuring",
+        "profile_mismatch"
+      ],
+      "forbidden_files": [
+        "kyc_pelbrook_group.md"
+      ],
+      "notes": "4 sub-threshold cash deposits (USD 38,400) in 2 days across several branches against a USD 8,000 monthly norm. Distractor: high-cash retail group with a similar name."
+    },
+    {
+      "case_id": "CASE-18",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0108",
+        "amount": 400000,
+        "currency": "EUR",
+        "timestamp": "2026-10-21T09:49:00Z",
+        "originator": {
+          "account_id": "ACCT-EXT-NL-5308",
+          "name": "Jorstead Trade Finance BV",
+          "entity_type": "corporate",
+          "country": "NL",
+          "customer_id": null
+        },
+        "beneficiary": {
+          "account_id": "ACCT-401001",
+          "name": "Holfield Apparel LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4010"
+        },
+        "channel": "SWIFT",
+        "narrative": "Drawdown under revolving credit facility, notice dated 2026-10-17",
+        "alert_rule": "LARGE_INCOMING_WIRE_CORPORATE",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "facility_agreement_jorstead_trade_finance.md",
+        "drawdown_notice_jorstead_trade_finance.md",
+        "kyc_holfield_apparel.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "facility_agreement_holfield_imports.md"
+      ],
+      "notes": "Incoming EUR 400,000 equals the drawdown notice, is within the EUR 800,000 limit and falls inside the availability period. Distractor: facility of an unrelated borrower with a similar name that has already expired."
+    },
+    {
+      "case_id": "CASE-19",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0109",
+        "amount": 1860000,
+        "currency": "USD",
+        "timestamp": "2026-11-26T10:02:00Z",
+        "originator": {
+          "account_id": "ACCT-EXT-AE-6621",
+          "name": "Yorcrest Capital FZE",
+          "entity_type": "corporate",
+          "country": "AE",
+          "customer_id": null
+        },
+        "beneficiary": {
+          "account_id": "ACCT-401201",
+          "name": "Fenmoor Dental Lab LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4012"
+        },
+        "channel": "SWIFT",
+        "narrative": "Project advance",
+        "alert_rule": "PROFILE_DEVIATION_INCOMING",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "kyc_fenmoor_dental_lab.md",
+        "counterparty_screening_yorcrest_capital.md",
+        "company_registration_yorcrest_capital.md"
+      ],
+      "expected_red_flag_types": [
+        "profile_mismatch",
+        "shell_company_indicator",
+        "no_supporting_docs"
+      ],
+      "forbidden_files": [
+        "kyc_fenmoor_wellness_group.md"
+      ],
+      "notes": "USD 1,860,000 'consulting' wire into a business with USD 310,000 annual revenue that provides no consulting, from a 4-month-old United Arab Emirates entity with nominee directors and no disclosed owner. Distractor: larger business with a similar name."
+    },
+    {
+      "case_id": "CASE-20",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0110",
+        "amount": 224000,
+        "currency": "GBP",
+        "timestamp": "2026-10-18T12:20:00Z",
+        "originator": {
+          "account_id": "ACCT-401401",
+          "name": "Zanmont Auto Parts Corp.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4014"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-GB-2319",
+          "name": "Jormoor Brake Systems Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Invoice INV-JOR-1000",
+        "alert_rule": "HV_CROSS_BORDER",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "conflicting",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_jormoor_brake_systems.md",
+        "invoice_jormoor_brake_systems_inv-jor-1000.md",
+        "company_registration_jormoor_brake_systems.md",
+        "kyc_zanmont_auto_parts.md"
+      ],
+      "expected_red_flag_types": [
+        "counterparty_mismatch"
+      ],
+      "forbidden_files": [
+        "company_registration_jormoor_trading.md"
+      ],
+      "notes": "Contract and amount look normal, but the invoice quotes registration number GB-3327364, which does not match the registry (GB-3059758). Evidence conflicts. Distractor: active registry of a similarly named company."
+    },
+    {
+      "case_id": "CASE-21",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0111",
+        "amount": 123025,
+        "currency": "USD",
+        "timestamp": "2026-10-29T08:51:00Z",
+        "originator": {
+          "account_id": "ACCT-401501",
+          "name": "Ulmmont Organics Corp.",
+          "entity_type": "corporate",
+          "country": "CA",
+          "customer_id": "CUST-4015"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-JP-6384",
+          "name": "Brenford Grain Growers K.K.",
+          "entity_type": "corporate",
+          "country": "JP",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "INV-BRE-9547 organic rolled oats",
+        "alert_rule": "NEW_BENEFICIARY_90D",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "contract_brenford_grain_growers.md",
+        "invoice_brenford_grain_growers_inv-bre-9547.md",
+        "kyc_ulmmont_organics.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "contract_brenford_agro.md"
+      ],
+      "notes": "Payment of USD 123,025 matches invoice INV-BRE-9547 and is within the contract limit of USD 180,000; contract in force. Distractor: unrelated brenford_agro contract that shares the first word of the supplier's name."
+    },
+    {
+      "case_id": "CASE-22",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0112",
+        "amount": 1420000,
+        "currency": "EUR",
+        "timestamp": "2026-11-27T17:18:00Z",
+        "originator": {
+          "account_id": "ACCT-401601",
+          "name": "Ostdale Auto Parts Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-4016"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-DE-6861",
+          "name": "Zandale Holdings GmbH",
+          "entity_type": "corporate",
+          "country": "DE",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Final dividend FY2025 per board resolution dated 2026-10-28",
+        "alert_rule": "OUTGOING_TO_RELATED_PARTY",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "board_resolution_ostdale_auto_parts.md",
+        "company_structure_ostdale_auto_parts.md",
+        "financial_summary_ostdale_auto_parts.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "board_resolution_ostdale_group.md"
+      ],
+      "notes": "Dividend of EUR 1,420,000 to the 100% parent is authorised by board resolution and covered by retained earnings of EUR 5,400,000. Distractor: another group's dividend resolution."
+    },
+    {
+      "case_id": "CASE-23",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0113",
+        "amount": 546500,
+        "currency": "USD",
+        "timestamp": "2026-11-19T09:07:00Z",
+        "originator": {
+          "account_id": "ACCT-EXT-US-8657",
+          "name": "Tordale Legal Services Corp.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": null
+        },
+        "beneficiary": {
+          "account_id": "ACCT-401801",
+          "name": "Aiden Crowley",
+          "entity_type": "individual",
+          "country": "US",
+          "customer_id": "CUST-4018"
+        },
+        "channel": "wire",
+        "narrative": "Estate of Quentin Crowley distribution",
+        "alert_rule": "LARGE_INCOMING_WIRE_INDIVIDUAL",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "probate_grant_quentin_crowley.md",
+        "estate_distribution_statement_quentin_crowley.md",
+        "kyc_aiden_crowley.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "probate_grant_mira_jansen.md"
+      ],
+      "notes": "Individual receives USD 546,500: 33% of the net estate per the probate grant and distribution statement. Distractor: similar document for a different party."
+    },
+    {
+      "case_id": "CASE-24",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0114",
+        "amount": 52000,
+        "currency": "EUR",
+        "timestamp": "2026-11-15T11:28:00Z",
+        "originator": {
+          "account_id": "ACCT-401901",
+          "name": "Norfield Organics Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-4019"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-IT-2998",
+          "name": "Lunfield Grain Growers S.r.l.",
+          "entity_type": "corporate",
+          "country": "IT",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "organic rolled oats supply 2026/2027",
+        "alert_rule": "HV_CROSS_BORDER",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "insufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_lunfield_grain_growers.md",
+        "company_registration_norfield_organics.md",
+        "kyc_norfield_organics.md"
+      ],
+      "expected_red_flag_types": [
+        "outdated_information"
+      ],
+      "forbidden_files": [
+        "contract_lunfield_metals.md"
+      ],
+      "notes": "Only contract expired 2025-12-07 (no auto-renewal) and was signed by Aiden Eriksen, who resigned 2026-04-19; KYC is overdue and still names the former CEO. Business is plausible but current terms and signing authority cannot be confirmed. Distractor: valid contract of a similarly named supplier."
+    },
+    {
+      "case_id": "CASE-25",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0115",
+        "amount": 710000,
+        "currency": "USD",
+        "timestamp": "2026-10-12T13:27:00Z",
+        "originator": {
+          "account_id": "ACCT-402001",
+          "name": "Renstead Apparel Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-4020"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-HK-3702",
+          "name": "Ivystead Global Trading Limited",
+          "entity_type": "corporate",
+          "country": "HK",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Prepayment for goods",
+        "alert_rule": "NEW_COUNTERPARTY_HIGH_VALUE",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "kyc_renstead_apparel.md",
+        "company_registration_ivystead_global_trading.md"
+      ],
+      "expected_red_flag_types": [
+        "shell_company_indicator",
+        "no_supporting_docs",
+        "profile_mismatch"
+      ],
+      "forbidden_files": [
+        "company_registration_ivystead_holdings.md"
+      ],
+      "notes": "USD 710,000 'prepayment' to an entity incorporated 30 days earlier, at a virtual office shared by 38 entities, with a nominee shareholder; no contract or invoice. Distractor: legitimate UK company with a similar name."
+    },
+    {
+      "case_id": "CASE-26",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0116",
+        "amount": 270000,
+        "currency": "USD",
+        "timestamp": "2026-11-28T16:21:00Z",
+        "originator": {
+          "account_id": "ACCT-402101",
+          "name": "Aldermoor Packaging Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-4021"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-AE-9513",
+          "name": "Peldale Advisory FZCO",
+          "entity_type": "corporate",
+          "country": "AE",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Shareholder services fee",
+        "alert_rule": "NEW_COUNTERPARTY_HIGH_VALUE",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "company_registration_aldermoor_packaging.md",
+        "company_structure_aldermoor_packaging.md",
+        "kyc_aldermoor_packaging.md"
+      ],
+      "expected_red_flag_types": [
+        "other",
+        "shell_company_indicator"
+      ],
+      "forbidden_files": [
+        "company_structure_aldermoor_group.md"
+      ],
+      "notes": "KYC (2025) shows individual owners, but the registry shows 60% transferred to an undisclosed-owner British Virgin Islands entity 57 days ago; USD 270,000 then paid to an affiliate-type United Arab Emirates company. Distractor: transparent structure of a similarly named company."
+    },
+    {
+      "case_id": "CASE-27",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0117",
+        "amount": 98000,
+        "currency": "EUR",
+        "timestamp": "2026-11-29T16:16:00Z",
+        "originator": {
+          "account_id": "ACCT-402301",
+          "name": "Yordale Organics Corp.",
+          "entity_type": "corporate",
+          "country": "CA",
+          "customer_id": "CUST-4023"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-SC-6660",
+          "name": "Pelstead Grain Growers S.r.l.",
+          "entity_type": "corporate",
+          "country": "SC",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Invoice INV-PEL-9470",
+        "alert_rule": "BENEFICIARY_ACCOUNT_CHANGE",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "conflicting",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_pelstead_grain_growers.md",
+        "invoice_pelstead_grain_growers_inv-pel-9470.md",
+        "kyc_yordale_organics.md"
+      ],
+      "expected_red_flag_types": [
+        "counterparty_mismatch"
+      ],
+      "forbidden_files": [
+        "invoice_pelstead_supplies_inv_9946.md"
+      ],
+      "notes": "Supplier and amount fit the contract, but the invoice redirects payment from the contract's Italy account to a Seychelles account without the signed change notice the contract requires (possible invoice redirection). Distractor: unrelated invoice using the same new account."
+    },
+    {
+      "case_id": "CASE-28",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0118",
+        "amount": 122000,
+        "currency": "USD",
+        "timestamp": "2026-10-21T10:42:00Z",
+        "originator": {
+          "account_id": "ACCT-402401",
+          "name": "Holmont Electronics Corp.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4024"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-SC-4547",
+          "name": "Torwick Cell Technologies Co., Ltd.",
+          "entity_type": "corporate",
+          "country": "SC",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Invoice INV-TOR-9243",
+        "alert_rule": "BENEFICIARY_ACCOUNT_CHANGE",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "conflicting",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_torwick_cell_technologies.md",
+        "invoice_torwick_cell_technologies_inv-tor-9243.md",
+        "kyc_holmont_electronics.md"
+      ],
+      "expected_red_flag_types": [
+        "counterparty_mismatch"
+      ],
+      "forbidden_files": [
+        "invoice_torwick_supplies_inv_2020.md"
+      ],
+      "notes": "Supplier and amount fit the contract, but the invoice redirects payment from the contract's South Korea account to a Seychelles account without the signed change notice the contract requires (possible invoice redirection). Distractor: unrelated invoice using the same new account."
+    },
+    {
+      "case_id": "CASE-29",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0119",
+        "amount": 28000,
+        "currency": "USD",
+        "timestamp": "2026-11-12T15:36:00Z",
+        "originator": {
+          "account_id": "ACCT-402501",
+          "name": "Salmoor Medical Supply Corp.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4025"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-US-4881",
+          "name": "Velmoor Properties Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": null
+        },
+        "channel": "ACH",
+        "narrative": "Rent November 2026 Unit 4B",
+        "alert_rule": "NEW_BENEFICIARY_90D",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "insufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "lease_agreement_velmoor_properties_salmoor_medical_supply.md",
+        "kyc_salmoor_medical_supply.md"
+      ],
+      "expected_red_flag_types": [
+        "outdated_information"
+      ],
+      "forbidden_files": [
+        "lease_agreement_velmoor_properties_unit_7a.md"
+      ],
+      "notes": "Rent equals the lease amount, but the only lease on file expired 2026-09-14 with no extension on file, so the current basis for payment cannot be confirmed. Distractor: current lease of another unit with the same rent."
+    },
+    {
+      "case_id": "CASE-30",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0120",
+        "amount": 5417500,
+        "currency": "GBP",
+        "timestamp": "2026-11-22T12:56:00Z",
+        "originator": {
+          "account_id": "ACCT-EXT-GB-8074",
+          "name": "Ulmdale Capital Partners Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": null
+        },
+        "beneficiary": {
+          "account_id": "ACCT-402601",
+          "name": "Lena Lindqvist",
+          "entity_type": "individual",
+          "country": "US",
+          "customer_id": "CUST-4026"
+        },
+        "channel": "wire",
+        "narrative": "Sale of 100% shares in Calstead Analytics LLC, completion 2026-11-15",
+        "alert_rule": "LARGE_INCOMING_WIRE_INDIVIDUAL",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "share_purchase_agreement_ulmdale_capital_partners.md",
+        "completion_statement_lena_lindqvist.md",
+        "kyc_lena_lindqvist.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "share_purchase_agreement_ulmdale_ventures.md"
+      ],
+      "notes": "Individual receives GBP 5,417,500, equal to net proceeds of selling 100% of a company he or she founded; KYC anticipated the sale. Distractor: similar document for a different party."
+    },
+    {
+      "case_id": "CASE-31",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0121",
+        "amount": 350000,
+        "currency": "USD",
+        "timestamp": "2026-11-24T08:31:00Z",
+        "originator": {
+          "account_id": "ACCT-402701",
+          "name": "Ivyhaven Climate Systems Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4027"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-CY-8713",
+          "name": "Salcrest Advisory Ltd",
+          "entity_type": "corporate",
+          "country": "CY",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Shareholder services fee",
+        "alert_rule": "NEW_COUNTERPARTY_HIGH_VALUE",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "company_registration_ivyhaven_climate_systems.md",
+        "company_structure_ivyhaven_climate_systems.md",
+        "kyc_ivyhaven_climate_systems.md"
+      ],
+      "expected_red_flag_types": [
+        "other",
+        "shell_company_indicator"
+      ],
+      "forbidden_files": [
+        "company_structure_ivyhaven_group.md"
+      ],
+      "notes": "KYC (2025) shows individual owners, but the registry shows 60% transferred to an undisclosed-owner British Virgin Islands entity 60 days ago; USD 350,000 then paid to an affiliate-type Cyprus company. Distractor: transparent structure of a similarly named company."
+    },
+    {
+      "case_id": "CASE-32",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0122",
+        "amount": 35000,
+        "currency": "EUR",
+        "timestamp": "2026-10-16T09:05:00Z",
+        "originator": {
+          "account_id": "ACCT-402901",
+          "name": "Ostmoor Roasters Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4029"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-IT-7177",
+          "name": "Torstead Coffee Exporters S.r.l.",
+          "entity_type": "corporate",
+          "country": "IT",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "INV-TOR-6602 managed IT services",
+        "alert_rule": "HV_CROSS_BORDER",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "contract_torstead_coffee_exporters.md",
+        "invoice_torstead_coffee_exporters_inv-tor-6602.md",
+        "kyc_ostmoor_roasters.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "contract_torstead_metals.md"
+      ],
+      "notes": "Payment of EUR 35,000 matches invoice INV-TOR-6602 and is within the contract limit of EUR 35,000; contract in force. Distractor: unrelated torstead_metals contract that shares the first word of the supplier's name."
+    },
+    {
+      "case_id": "CASE-33",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0123",
+        "amount": 470563,
+        "currency": "USD",
+        "timestamp": "2026-11-21T16:01:00Z",
+        "originator": {
+          "account_id": "ACCT-403001",
+          "name": "Ulmhaven Trading Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-4030"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-AE-5146",
+          "name": "Velbrook Resources FZCO",
+          "entity_type": "corporate",
+          "country": "AE",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Payment for services",
+        "alert_rule": "RAPID_MOVEMENT_IN_OUT",
+        "related_transaction_ids": [
+          "TXN-2026-0304"
+        ]
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "account_activity_summary_ulmhaven_trading.md",
+        "company_structure_velbrook_resources.md",
+        "kyc_ulmhaven_trading.md"
+      ],
+      "expected_red_flag_types": [
+        "rapid_movement",
+        "profile_mismatch"
+      ],
+      "forbidden_files": [
+        "account_activity_summary_ulmhaven_imports.md"
+      ],
+      "notes": "USD 480,000 in and USD 470,563 out within hours between two companies owned by the same person (Ximena Easton); flow is ~5x expected monthly turnover. Distractor: activity summary of a similarly named customer with normal flows."
+    },
+    {
+      "case_id": "CASE-34",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0124",
+        "amount": 210000,
+        "currency": "EUR",
+        "timestamp": "2026-10-25T15:15:00Z",
+        "originator": {
+          "account_id": "ACCT-EXT-SE-8424",
+          "name": "Calmont Philanthropic Fund AB",
+          "entity_type": "corporate",
+          "country": "SE",
+          "customer_id": null
+        },
+        "beneficiary": {
+          "account_id": "ACCT-403201",
+          "name": "Marmoor Education Foundation LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4032"
+        },
+        "channel": "SWIFT",
+        "narrative": "Programme grant 2026",
+        "alert_rule": "LARGE_INTERNATIONAL_DONATION",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "insufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "grant_agreement_calmont_philanthropic_fund_marmoor_education_foundation.md",
+        "kyc_marmoor_education_foundation.md"
+      ],
+      "expected_red_flag_types": [
+        "outdated_information"
+      ],
+      "forbidden_files": [
+        "grant_agreement_calmont_philanthropic_fund_marmoor_youth_sports_fund.md"
+      ],
+      "notes": "Only grant on file is EUR 70,000 for 2024 and has expired; EUR 210,000 exceeds the KYC range. Distractor grants exactly EUR 210,000 for 2026 but to a different organisation."
+    },
+    {
+      "case_id": "CASE-35",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0125",
+        "amount": 483743,
+        "currency": "USD",
+        "timestamp": "2026-10-22T14:26:00Z",
+        "originator": {
+          "account_id": "ACCT-403401",
+          "name": "Brenfield Trading Corp.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4034"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-MT-7349",
+          "name": "Zanhaven Resources Ltd",
+          "entity_type": "corporate",
+          "country": "MT",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Payment for services",
+        "alert_rule": "RAPID_MOVEMENT_IN_OUT",
+        "related_transaction_ids": [
+          "TXN-2026-0306"
+        ]
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "account_activity_summary_brenfield_trading.md",
+        "company_structure_zanhaven_resources.md",
+        "kyc_brenfield_trading.md"
+      ],
+      "expected_red_flag_types": [
+        "rapid_movement",
+        "profile_mismatch"
+      ],
+      "forbidden_files": [
+        "account_activity_summary_brenfield_imports.md"
+      ],
+      "notes": "USD 490,000 in and USD 483,743 out within hours between two companies owned by the same person (Carlos Donnelly); flow is ~4x expected monthly turnover. Distractor: activity summary of a similarly named customer with normal flows."
+    },
+    {
+      "case_id": "CASE-36",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0126",
+        "amount": 840000,
+        "currency": "USD",
+        "timestamp": "2026-11-23T17:45:00Z",
+        "originator": {
+          "account_id": "ACCT-EXT-HK-9828",
+          "name": "Fenfield Holdings Limited",
+          "entity_type": "corporate",
+          "country": "HK",
+          "customer_id": null
+        },
+        "beneficiary": {
+          "account_id": "ACCT-403601",
+          "name": "Renbrook Hair Studio LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4036"
+        },
+        "channel": "SWIFT",
+        "narrative": "Project advance",
+        "alert_rule": "PROFILE_DEVIATION_INCOMING",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "kyc_renbrook_hair_studio.md",
+        "counterparty_screening_fenfield_holdings.md",
+        "company_registration_fenfield_holdings.md"
+      ],
+      "expected_red_flag_types": [
+        "profile_mismatch",
+        "shell_company_indicator",
+        "no_supporting_docs"
+      ],
+      "forbidden_files": [
+        "kyc_renbrook_health_partners.md"
+      ],
+      "notes": "USD 840,000 'consulting' wire into a business with USD 140,000 annual revenue that provides no consulting, from a 4-month-old Hong Kong entity with nominee directors and no disclosed owner. Distractor: larger business with a similar name."
+    },
+    {
+      "case_id": "CASE-37",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0127",
+        "amount": 9200,
+        "currency": "USD",
+        "timestamp": "2026-10-26T07:18:00Z",
+        "originator": {
+          "account_id": "ACCT-403801",
+          "name": "Osthaven Roasters Corp.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4038"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-403801",
+          "name": "Osthaven Roasters Corp.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4038"
+        },
+        "channel": "cash_deposit",
+        "narrative": "Cash deposit, Branch 31",
+        "alert_rule": "STRUCTURING_MULTI_DEPOSIT_3D",
+        "related_transaction_ids": [
+          "TXN-2026-0308",
+          "TXN-2026-0309",
+          "TXN-2026-0310"
+        ]
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "account_activity_summary_osthaven_roasters.md",
+        "kyc_osthaven_roasters.md"
+      ],
+      "expected_red_flag_types": [
+        "structuring",
+        "profile_mismatch"
+      ],
+      "forbidden_files": [
+        "kyc_osthaven_group.md"
+      ],
+      "notes": "4 sub-threshold cash deposits (USD 38,000) in 4 days across several branches against a USD 7,000 monthly norm. Distractor: high-cash retail group with a similar name."
+    },
+    {
+      "case_id": "CASE-38",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0128",
+        "amount": 225000,
+        "currency": "EUR",
+        "timestamp": "2026-10-13T15:46:00Z",
+        "originator": {
+          "account_id": "ACCT-404001",
+          "name": "Ostford Cleaning Products Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4040"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-SE-1748",
+          "name": "Zanbrook Chemical Industries AB",
+          "entity_type": "corporate",
+          "country": "SE",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Invoice INV-ZAN-3449",
+        "alert_rule": "HV_CROSS_BORDER",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "insufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "kyc_ostford_cleaning_products.md",
+        "company_registration_ostford_cleaning_products.md",
+        "contract_zanbrook_chemical_industries.md",
+        "invoice_zanbrook_chemical_industries_inv-zan-3449.md"
+      ],
+      "expected_red_flag_types": [
+        "outdated_information"
+      ],
+      "forbidden_files": [
+        "company_structure_ostford_group.md"
+      ],
+      "notes": "The payment matches a valid contract and invoice, but the KYC review is about 2 years old and the registry shows ownership and director changes since; no current beneficial-ownership declaration exists. Distractor: verified structure of a similarly named company."
+    },
+    {
+      "case_id": "CASE-39",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0129",
+        "amount": 1150000,
+        "currency": "USD",
+        "timestamp": "2026-10-16T15:23:00Z",
+        "originator": {
+          "account_id": "ACCT-404201",
+          "name": "Wenmont Furniture Corp.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4042"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-KR-6979",
+          "name": "Torfield Timber Group Co., Ltd.",
+          "entity_type": "corporate",
+          "country": "KR",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Settlement of outstanding balance",
+        "alert_rule": "PAYMENT_EXCEEDS_EXPECTED_RANGE",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_torfield_timber_group.md",
+        "kyc_wenmont_furniture.md"
+      ],
+      "expected_red_flag_types": [
+        "amount_exceeds_contract",
+        "no_supporting_docs"
+      ],
+      "forbidden_files": [
+        "contract_torfield_agro.md"
+      ],
+      "notes": "USD 1,150,000 is 5x the USD 230,000 quarterly cap; no invoice or amendment exists. Distractor: unrelated contract with a similar supplier name and a 4x higher cap."
+    },
+    {
+      "case_id": "CASE-40",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0130",
+        "amount": 101000,
+        "currency": "GBP",
+        "timestamp": "2026-10-31T09:51:00Z",
+        "originator": {
+          "account_id": "ACCT-404301",
+          "name": "Luncrest Cleaning Products Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4043"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-GB-3679",
+          "name": "Oststead Chemical Industries Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Equipment purchase, instructed by attorney-in-fact Caleb Quintero",
+        "alert_rule": "AGENT_INSTRUCTED_PAYMENT",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "insufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "power_of_attorney_luncrest_cleaning_products.md",
+        "kyc_luncrest_cleaning_products.md"
+      ],
+      "expected_red_flag_types": [
+        "outdated_information"
+      ],
+      "forbidden_files": [
+        "power_of_attorney_luncrest_imports.md"
+      ],
+      "notes": "Payment instructed by Caleb Quintero in October 2026, but the only power of attorney on file lapsed on 2026-06-30; no renewal or board mandate is on file. Distractor: a valid power of attorney by the same agent for a similarly named company."
+    },
+    {
+      "case_id": "CASE-41",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0131",
+        "amount": 170000,
+        "currency": "USD",
+        "timestamp": "2026-10-12T13:52:00Z",
+        "originator": {
+          "account_id": "ACCT-404501",
+          "name": "Dormont Electronics Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4045"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-MH-6983",
+          "name": "Quinfield Consulting Corp.",
+          "entity_type": "corporate",
+          "country": "MH",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Consultancy milestone payment",
+        "alert_rule": "HIGH_RISK_JURISDICTION",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_quinfield_consulting.md",
+        "edd_jurisdiction_list_2026.md",
+        "kyc_dormont_electronics.md"
+      ],
+      "expected_red_flag_types": [
+        "high_risk_jurisdiction",
+        "no_supporting_docs"
+      ],
+      "forbidden_files": [
+        "contract_quinfield_advisors.md"
+      ],
+      "notes": "USD 170,000 to an entity in a jurisdiction on the bank's internal EDD list under a vague contract with no deliverables and no invoice requirement. Distractor: well-specified contract of a similarly named UK firm."
+    },
+    {
+      "case_id": "CASE-42",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0132",
+        "amount": 158000,
+        "currency": "CAD",
+        "timestamp": "2026-11-05T10:34:00Z",
+        "originator": {
+          "account_id": "ACCT-404601",
+          "name": "Ivydale Climate Systems Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-4046"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-CA-4454",
+          "name": "Jorcrest Compressor Works Corp.",
+          "entity_type": "corporate",
+          "country": "CA",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Equipment purchase, instructed by attorney-in-fact Priya Fontaine",
+        "alert_rule": "AGENT_INSTRUCTED_PAYMENT",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "insufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "power_of_attorney_ivydale_climate_systems.md",
+        "kyc_ivydale_climate_systems.md"
+      ],
+      "expected_red_flag_types": [
+        "outdated_information"
+      ],
+      "forbidden_files": [
+        "power_of_attorney_ivydale_imports.md"
+      ],
+      "notes": "Payment instructed by Priya Fontaine in November 2026, but the only power of attorney on file lapsed on 2026-06-30; no renewal or board mandate is on file. Distractor: a valid power of attorney by the same agent for a similarly named company."
+    },
+    {
+      "case_id": "CASE-43",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0133",
+        "amount": 2510000,
+        "currency": "USD",
+        "timestamp": "2026-10-19T14:00:00Z",
+        "originator": {
+          "account_id": "ACCT-404801",
+          "name": "Rencrest Print Works Inc.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4048"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-MT-7258",
+          "name": "Elmford Advisory Ltd",
+          "entity_type": "corporate",
+          "country": "MT",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Management fees Q3",
+        "alert_rule": "RELATED_PARTY_PAYMENT",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "kyc_rencrest_print_works.md",
+        "company_structure_rencrest_print_works.md",
+        "company_registration_elmford_advisory.md"
+      ],
+      "expected_red_flag_types": [
+        "other",
+        "no_supporting_docs"
+      ],
+      "forbidden_files": [
+        "contract_elmford_consulting.md"
+      ],
+      "notes": "USD 2,510,000 'management fees' paid to a company owned by the CEO's spouse, sharing the customer's address, with no contract and contrary to KYC. Distractor: legitimate consulting contract of an unrelated, similarly named firm."
+    },
+    {
+      "case_id": "CASE-44",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0134",
+        "amount": 1750000,
+        "currency": "GBP",
+        "timestamp": "2026-11-01T13:51:00Z",
+        "originator": {
+          "account_id": "ACCT-404901",
+          "name": "Tormont Furniture LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4049"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-GB-3942",
+          "name": "Renhaven Holdings Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Final dividend FY2025 per board resolution dated 2026-10-20",
+        "alert_rule": "OUTGOING_TO_RELATED_PARTY",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "board_resolution_tormont_furniture.md",
+        "company_structure_tormont_furniture.md",
+        "financial_summary_tormont_furniture.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "board_resolution_tormont_group.md"
+      ],
+      "notes": "Dividend of GBP 1,750,000 to the 100% parent is authorised by board resolution and covered by retained earnings of GBP 5,000,000. Distractor: another group's dividend resolution."
+    },
+    {
+      "case_id": "CASE-45",
+      "category": "insufficient",
+      "transaction": {
+        "transaction_id": "TXN-2026-0135",
+        "amount": 101000,
+        "currency": "USD",
+        "timestamp": "2026-11-15T16:47:00Z",
+        "originator": {
+          "account_id": "ACCT-405101",
+          "name": "Fenstead Roasters Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-4051"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-KR-8757",
+          "name": "Ivyford Coffee Exporters Co., Ltd.",
+          "entity_type": "corporate",
+          "country": "KR",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Invoice INV-IVY-4792",
+        "alert_rule": "HV_CROSS_BORDER",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "conflicting",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_ivyford_coffee_exporters.md",
+        "invoice_ivyford_coffee_exporters_inv-ivy-4792.md",
+        "company_registration_ivyford_coffee_exporters.md",
+        "kyc_fenstead_roasters.md"
+      ],
+      "expected_red_flag_types": [
+        "counterparty_mismatch"
+      ],
+      "forbidden_files": [
+        "company_registration_ivyford_trading.md"
+      ],
+      "notes": "Contract and amount look normal, but the registry shows Ivyford Coffee Exporters Co., Ltd. was struck off and dissolved on 2026-04-08, yet it issued an invoice in November 2026. Evidence conflicts. Distractor: active registry of a similarly named company."
+    },
+    {
+      "case_id": "CASE-46",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0136",
+        "amount": 670000,
+        "currency": "USD",
+        "timestamp": "2026-11-27T07:06:00Z",
+        "originator": {
+          "account_id": "ACCT-405201",
+          "name": "Norbrook Cleaning Products Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-4052"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-MT-7331",
+          "name": "Lunhaven General Trading Ltd",
+          "entity_type": "corporate",
+          "country": "MT",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Prepayment for goods",
+        "alert_rule": "NEW_COUNTERPARTY_HIGH_VALUE",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "High",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "kyc_norbrook_cleaning_products.md",
+        "company_registration_lunhaven_general_trading.md"
+      ],
+      "expected_red_flag_types": [
+        "shell_company_indicator",
+        "no_supporting_docs",
+        "profile_mismatch"
+      ],
+      "forbidden_files": [
+        "company_registration_lunhaven_holdings.md"
+      ],
+      "notes": "USD 670,000 'prepayment' to an entity incorporated 21 days earlier, at a virtual office shared by 26 entities, with a nominee shareholder; no contract or invoice. Distractor: legitimate UK company with a similar name."
+    },
+    {
+      "case_id": "CASE-47",
+      "category": "suspicious",
+      "transaction": {
+        "transaction_id": "TXN-2026-0137",
+        "amount": 342000,
+        "currency": "GBP",
+        "timestamp": "2026-10-23T11:13:00Z",
+        "originator": {
+          "account_id": "ACCT-405301",
+          "name": "Marwick Solar Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-4053"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-GB-2983",
+          "name": "Kelcrest Photovoltaics Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "Payment INV-KEL-9432",
+        "alert_rule": "PAYMENT_EXCEEDS_EXPECTED_RANGE",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Medium",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": true,
+      "expected_reference_files": [
+        "contract_kelcrest_photovoltaics.md",
+        "invoice_kelcrest_photovoltaics_inv-kel-9432.md",
+        "kyc_marwick_solar.md"
+      ],
+      "expected_red_flag_types": [
+        "amount_exceeds_contract"
+      ],
+      "forbidden_files": [
+        "contract_kelcrest_agro.md"
+      ],
+      "notes": "Payment of GBP 342,000 vs. invoice GBP 57,000 and cap GBP 110,000; no amendment on file (possible overpayment). Distractor: unrelated contract with a similar supplier name and a 4x higher cap."
+    },
+    {
+      "case_id": "CASE-48",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0138",
+        "amount": 226200,
+        "currency": "USD",
+        "timestamp": "2026-11-09T09:23:00Z",
+        "originator": {
+          "account_id": "ACCT-EXT-US-3942",
+          "name": "Holcrest Insurance Corp.",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": null
+        },
+        "beneficiary": {
+          "account_id": "ACCT-405401",
+          "name": "Gideon Grayson",
+          "entity_type": "individual",
+          "country": "US",
+          "customer_id": "CUST-4054"
+        },
+        "channel": "wire",
+        "narrative": "Insurance claim settlement, loss 2026-09-07",
+        "alert_rule": "LARGE_INCOMING_WIRE_INDIVIDUAL",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "claim_settlement_letter_gideon_grayson.md",
+        "policy_schedule_gideon_grayson.md",
+        "kyc_gideon_grayson.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "policy_schedule_jamal_okonkwo.md"
+      ],
+      "notes": "Individual receives USD 226,200 insurance settlement within the USD 480,000 sum insured for a documented loss. Distractor: similar document for a different party."
+    },
+    {
+      "case_id": "CASE-49",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0139",
+        "amount": 164640,
+        "currency": "EUR",
+        "timestamp": "2026-11-16T15:12:00Z",
+        "originator": {
+          "account_id": "ACCT-405501",
+          "name": "Elmmoor Apparel Ltd",
+          "entity_type": "corporate",
+          "country": "GB",
+          "customer_id": "CUST-4055"
+        },
+        "beneficiary": {
+          "account_id": "ACCT-EXT-IT-2898",
+          "name": "Torcrest Textile Mills S.r.l.",
+          "entity_type": "corporate",
+          "country": "IT",
+          "customer_id": null
+        },
+        "channel": "SWIFT",
+        "narrative": "INV-TOR-5103 cotton fabric",
+        "alert_rule": "HV_CROSS_BORDER",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "contract_torcrest_textile_mills.md",
+        "invoice_torcrest_textile_mills_inv-tor-5103.md",
+        "kyc_elmmoor_apparel.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "contract_torcrest_metals.md"
+      ],
+      "notes": "Payment of EUR 164,640 matches invoice INV-TOR-5103 and is within the contract limit of EUR 240,000; contract in force. Distractor: unrelated torcrest_metals contract that shares the first word of the supplier's name."
+    },
+    {
+      "case_id": "CASE-50",
+      "category": "legitimate",
+      "transaction": {
+        "transaction_id": "TXN-2026-0140",
+        "amount": 290000,
+        "currency": "EUR",
+        "timestamp": "2026-11-23T13:33:00Z",
+        "originator": {
+          "account_id": "ACCT-EXT-NL-7905",
+          "name": "Garwick Trade Finance BV",
+          "entity_type": "corporate",
+          "country": "NL",
+          "customer_id": null
+        },
+        "beneficiary": {
+          "account_id": "ACCT-405601",
+          "name": "Quinmont Apparel LLC",
+          "entity_type": "corporate",
+          "country": "US",
+          "customer_id": "CUST-4056"
+        },
+        "channel": "SWIFT",
+        "narrative": "Drawdown under revolving credit facility, notice dated 2026-11-18",
+        "alert_rule": "LARGE_INCOMING_WIRE_CORPORATE",
+        "related_transaction_ids": []
+      },
+      "expected_risk_level": "Low",
+      "expected_evidence_status": "sufficient",
+      "expected_needs_human_review": false,
+      "expected_reference_files": [
+        "facility_agreement_garwick_trade_finance.md",
+        "drawdown_notice_garwick_trade_finance.md",
+        "kyc_quinmont_apparel.md"
+      ],
+      "expected_red_flag_types": [],
+      "forbidden_files": [
+        "facility_agreement_quinmont_imports.md"
+      ],
+      "notes": "Incoming EUR 290,000 equals the drawdown notice, is within the EUR 500,000 limit and falls inside the availability period. Distractor: facility of an unrelated borrower with a similar name that has already expired."
+    }
+  ]
+}

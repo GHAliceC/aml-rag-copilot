@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0138",
+  "amount": 226200,
+  "currency": "USD",
+  "timestamp": "2026-11-09T09:23:00Z",
+  "originator": {
+    "account_id": "ACCT-EXT-US-3942",
+    "name": "Holcrest Insurance Corp.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": null
+  },
+  "beneficiary": {
+    "account_id": "ACCT-405401",
+    "name": "Gideon Grayson",
+    "entity_type": "individual",
+    "country": "US",
+    "customer_id": "CUST-4054"
+  },
+  "channel": "wire",
+  "narrative": "Insurance claim settlement, loss 2026-09-07",
+  "alert_rule": "LARGE_INCOMING_WIRE_INDIVIDUAL",
+  "related_transaction_ids": []
+}

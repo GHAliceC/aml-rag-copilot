@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0120",
+  "amount": 5417500,
+  "currency": "GBP",
+  "timestamp": "2026-11-22T12:56:00Z",
+  "originator": {
+    "account_id": "ACCT-EXT-GB-8074",
+    "name": "Ulmdale Capital Partners Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": null
+  },
+  "beneficiary": {
+    "account_id": "ACCT-402601",
+    "name": "Lena Lindqvist",
+    "entity_type": "individual",
+    "country": "US",
+    "customer_id": "CUST-4026"
+  },
+  "channel": "wire",
+  "narrative": "Sale of 100% shares in Calstead Analytics LLC, completion 2026-11-15",
+  "alert_rule": "LARGE_INCOMING_WIRE_INDIVIDUAL",
+  "related_transaction_ids": []
+}

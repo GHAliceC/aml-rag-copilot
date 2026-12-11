@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0128",
+  "amount": 225000,
+  "currency": "EUR",
+  "timestamp": "2026-10-13T15:46:00Z",
+  "originator": {
+    "account_id": "ACCT-404001",
+    "name": "Ostford Cleaning Products Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4040"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-SE-1748",
+    "name": "Zanbrook Chemical Industries AB",
+    "entity_type": "corporate",
+    "country": "SE",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Invoice INV-ZAN-3449",
+  "alert_rule": "HV_CROSS_BORDER",
+  "related_transaction_ids": []
+}

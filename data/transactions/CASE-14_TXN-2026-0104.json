@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0104",
+  "amount": 604000,
+  "currency": "USD",
+  "timestamp": "2026-10-24T10:46:00Z",
+  "originator": {
+    "account_id": "ACCT-400401",
+    "name": "Marcrest Medical Supply Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4004"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-JP-6204",
+    "name": "Jorbrook Healthcare Products K.K.",
+    "entity_type": "corporate",
+    "country": "JP",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Payment INV-JOR-6880",
+  "alert_rule": "PAYMENT_EXCEEDS_EXPECTED_RANGE",
+  "related_transaction_ids": []
+}

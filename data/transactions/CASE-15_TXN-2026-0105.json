@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0105",
+  "amount": 210000,
+  "currency": "CAD",
+  "timestamp": "2026-10-12T09:16:00Z",
+  "originator": {
+    "account_id": "ACCT-400501",
+    "name": "Velcrest Climate Systems Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4005"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-CA-4612",
+    "name": "Velstead Compressor Works Corp.",
+    "entity_type": "corporate",
+    "country": "CA",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Invoice INV-VEL-3794",
+  "alert_rule": "HV_CROSS_BORDER",
+  "related_transaction_ids": []
+}

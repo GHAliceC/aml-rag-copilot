@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0116",
+  "amount": 270000,
+  "currency": "USD",
+  "timestamp": "2026-11-28T16:21:00Z",
+  "originator": {
+    "account_id": "ACCT-402101",
+    "name": "Aldermoor Packaging Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-4021"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-AE-9513",
+    "name": "Peldale Advisory FZCO",
+    "entity_type": "corporate",
+    "country": "AE",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Shareholder services fee",
+  "alert_rule": "NEW_COUNTERPARTY_HIGH_VALUE",
+  "related_transaction_ids": []
+}

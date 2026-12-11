@@ -1,0 +1,23 @@
+{
+  "transaction_id": "TXN-2026-0002",
+  "amount": 212500,
+  "currency": "USD",
+  "timestamp": "2026-11-12T03:15:00Z",
+  "originator": {
+    "account_id": "ACCT-100202",
+    "name": "Harbor Lane Seafood Imports LLC",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-1002"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-NZ-7714",
+    "name": "Pacifica Fisheries Co Ltd",
+    "entity_type": "corporate",
+    "country": "NZ",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "PO HL-2026-114 / INV 8841 frozen hake",
+  "alert_rule": "HV_CROSS_BORDER_USD_200K"
+}

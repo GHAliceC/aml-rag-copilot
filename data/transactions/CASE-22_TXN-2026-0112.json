@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0112",
+  "amount": 1420000,
+  "currency": "EUR",
+  "timestamp": "2026-11-27T17:18:00Z",
+  "originator": {
+    "account_id": "ACCT-401601",
+    "name": "Ostdale Auto Parts Ltd",
+    "entity_type": "corporate",
+    "country": "GB",
+    "customer_id": "CUST-4016"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-DE-6861",
+    "name": "Zandale Holdings GmbH",
+    "entity_type": "corporate",
+    "country": "DE",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Final dividend FY2025 per board resolution dated 2026-10-28",
+  "alert_rule": "OUTGOING_TO_RELATED_PARTY",
+  "related_transaction_ids": []
+}

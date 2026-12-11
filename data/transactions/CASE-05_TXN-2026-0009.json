@@ -1,0 +1,23 @@
+{
+  "transaction_id": "TXN-2026-0009",
+  "amount": 975000,
+  "currency": "USD",
+  "timestamp": "2026-11-14T11:30:00Z",
+  "originator": {
+    "account_id": "ACCT-EXT-KY-8803",
+    "name": "Teal Horizon Capital Ltd",
+    "entity_type": "corporate",
+    "country": "KY",
+    "customer_id": null
+  },
+  "beneficiary": {
+    "account_id": "ACCT-200202",
+    "name": "Lumen Pet Grooming LLC",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-2002"
+  },
+  "channel": "SWIFT",
+  "narrative": "Consulting fees",
+  "alert_rule": "PROFILE_DEVIATION_INCOMING"
+}

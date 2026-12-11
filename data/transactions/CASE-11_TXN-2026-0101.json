@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0101",
+  "amount": 95000,
+  "currency": "CAD",
+  "timestamp": "2026-11-18T09:48:00Z",
+  "originator": {
+    "account_id": "ACCT-400101",
+    "name": "Salhaven Electronics LLC",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4001"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-CA-8984",
+    "name": "Torbrook Cell Technologies Corp.",
+    "entity_type": "corporate",
+    "country": "CA",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "lithium battery packs supply 2026/2027",
+  "alert_rule": "HV_CROSS_BORDER",
+  "related_transaction_ids": []
+}

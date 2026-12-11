@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TXN-2026-0119",
+  "amount": 28000,
+  "currency": "USD",
+  "timestamp": "2026-11-12T15:36:00Z",
+  "originator": {
+    "account_id": "ACCT-402501",
+    "name": "Salmoor Medical Supply Corp.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-4025"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-US-4881",
+    "name": "Velmoor Properties Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": null
+  },
+  "channel": "ACH",
+  "narrative": "Rent November 2026 Unit 4B",
+  "alert_rule": "NEW_BENEFICIARY_90D",
+  "related_transaction_ids": []
+}

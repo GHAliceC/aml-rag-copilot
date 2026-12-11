@@ -1,0 +1,23 @@
+{
+  "transaction_id": "TXN-2026-0010",
+  "amount": 640000,
+  "currency": "USD",
+  "timestamp": "2026-11-18T08:50:00Z",
+  "originator": {
+    "account_id": "ACCT-200303",
+    "name": "Aster Logistics Inc.",
+    "entity_type": "corporate",
+    "country": "US",
+    "customer_id": "CUST-2003"
+  },
+  "beneficiary": {
+    "account_id": "ACCT-EXT-AE-4410",
+    "name": "Kestrel Global Trading FZE",
+    "entity_type": "corporate",
+    "country": "AE",
+    "customer_id": null
+  },
+  "channel": "SWIFT",
+  "narrative": "Prepayment for goods",
+  "alert_rule": "NEW_COUNTERPARTY_HIGH_VALUE"
+}
